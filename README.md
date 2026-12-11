@@ -137,8 +137,8 @@ Only connected AI needs user secret configuration. Normal chart exploration requ
 
 | Team Member | Contribution |
 | :--- | :--- |
-| **Mohammed Hassaan** | **Frontend:** Built the responsive UI with React, TypeScript, Motion, and custom CSS. |
+| **Mohammed Hassaan** | Built the responsive UI with React, TypeScript, Motion, and custom CSS. |
 | **Mohammad Muneeb** | Helped connect the birth form to location and time-zone lookup and tested input edge cases. |
-| **Mohammad Umair Z** | Helped connect the birth form to location and time-zone lookup and tested input edge cases | Helped connect chart data to the 3D observatory views and checked the guide and report layout |
-| **Mohammed Zayid Khan** | |
+| **Mohammad Umair Z** | Helped connect and test the birth form’s location and time-zone lookup, connected chart data to the 3D observatory views, and reviewed the guide and report layout. |
+| **Mohammed Zayid Khan** | Worked on the birth-chart calculation engine and its integration with the local FastAPI backend and Gemini. |
 
