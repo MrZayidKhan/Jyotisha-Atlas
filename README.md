@@ -139,6 +139,6 @@ Only connected AI needs user secret configuration. Normal chart exploration requ
 | :--- | :--- |
 | **Mohammed Hassaan** | **Frontend:** Built the responsive UI with React, TypeScript, Motion, and custom CSS. |
 | **Mohammad Muneeb** | |
-| **Mohammad Umair Z** | |
+| **Mohammad Umair Z** | Helped connect the birth form to location and time-zone lookup and tested input edge cases | Helped connect chart data to the 3D observatory views and checked the guide and report layout |
 | **Mohammed Zayid Khan** | |
 
