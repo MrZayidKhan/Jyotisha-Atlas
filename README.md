@@ -2,15 +2,31 @@
 
 # Jyotisha Atlas
 
-Jyotisha Atlas is a browser-based Vedic astrology learning tool. Create a birth chart, explore an interactive 3D observatory or birthplace horizon, and see how traditional interpretations relate to calculated placements.
+Jyotisha Atlas is a browser-based learning tool for Vedic astrology. Create a birth chart, explore a 3D observatory or the sky from a birthplace, and use the guide to connect calculated placements with traditional interpretations.
 
-[Live site](https://jyotisha-atlas.docilelamp1025.chatgpt.site) · [User and developer guide](public/GUIDE.md) · [Image and data credits](public/ATTRIBUTION.md)
+[Open the live atlas](https://jyotisha-atlas.docilelamp1025.chatgpt.site) · [Run locally](#run-locally) · [Tech stack](#tech-stack) · [User guide](public/GUIDE.md) · [Project team](#project-team)
+
+| Explore | What you’ll see |
+| --- | --- |
+| Birth chart | Placements, chart factors, and a period timeline |
+| 3D observatory | An interactive planet tour and a birthplace-specific horizon |
+| Beginner guide | A searchable glossary and explanations linked to chart factors |
+| Report | A printable view with placements, readings, methods, and sources |
 
 ## Start here
 
 1. Open **Create Chart** and enter the birth date, time, and place. You can also use the sample chart or enter coordinates manually.
 2. Open **My Chart** for the chart, placements, readings, and period timeline. The observatory and horizon are optional.
 3. Use **Beginner Guide** to look up terms. **Ask Atlas** offers the built-in guide and, on the hosted site, optional Gemini analysis.
+
+## Tech stack
+
+| Layer | Technology | Role |
+| --- | --- | --- |
+| Interface | React, TypeScript, Vite, Motion | Chart and report UI, local development, and transitions |
+| 3D and calculations | Three.js, Astronomy Engine | Interactive observatory and astronomical positions |
+| Optional AI | FastAPI, Gemini API, Sites Worker | Local or hosted chart explanations |
+| Delivery | GitHub Actions, GitHub Pages, OpenAI Sites | Static frontend and hosted atlas |
 
 ## Hosting
 
@@ -28,7 +44,8 @@ The report compares Parashari house-lord readings with Jaimini's seven Chara Kar
 
 In the observatory, select **Birthplace horizon** to look around an observer-specific sky. Sun, Moon and visible-planet directions use topocentric positions at sea level, without refraction. Planet markers can be inspected below the horizon. The view loads 1,295 HYG catalog stars with a 20-star fallback, transforming J2000 directions to the birth date. Sun altitude drives a simplified daylight and twilight palette. Terrain, proper motion and atmospheric refraction are outside this model. **Cinematic tour** retains the visual chart and its planet-by-planet explanations.
 
-## Birth form and homepage
+<details>
+<summary><strong>Birth inputs, location lookup, and implementation notes</strong></summary>
 
 The homepage uses responsive NASA lunar imagery and a high-contrast palette. Create a chart with or without the 3D tour. Both sky views are reachable directly from the report. The cinematic scene loads a lightweight panoramic sky and Moon first, then adds NASA lunar relief and selected planet textures on demand.
 
@@ -51,16 +68,15 @@ Six location/time-zone tests and four DOM interaction tests supplement the exist
 
 Development dependency audit (2026-11-18): npm reports a picomatch ReDoS advisory inherited through Vite's build/development tooling. The registry's latest picomatch (4.0.7) is still flagged, so no force downgrade or unverified override was applied. `npm audit --omit=dev` reports zero vulnerabilities in production dependencies. Recheck when an upstream patch is available; the hosted Worker serves production assets and does not run Vite.
 
-React/TypeScript educational observatory: enter birth details, watch a cinematic alignment, inspect calculated grahas, explore traditional concepts and print a report.
+</details>
 
-## Run
+## Run locally
 
-Requires Node **24+**. Python is only needed for the separate local API.
+Install Node.js **24 or newer**, clone this repository, and run the following from its root. The browser-based chart and guide run without the optional local API.
 
-```powershell
-cd D:\IKS
-npm.cmd install
-npm.cmd run dev
+```bash
+npm install
+npm run dev
 ```
 
 Open http://127.0.0.1:5173 . Choose **Explore a sample sky** for a labeled Greenwich sample, or enter a birth date/time and select a city from the dropdown. Coordinates and the birth-date time-zone offset are filled automatically. After arrival, the 3D observatory **stays open**. Select Chandra, another graha, Moon Rashi, Nakshatra or Lagna inside the scene to travel to that factor and read its explanation. Drag to orbit, scroll/pinch to zoom, pause rotation or return to the overview. **Chart & report** or Escape returns to the report. Inputs stay in memory; refresh clears them.
@@ -127,16 +143,14 @@ node --import tsx --test tests/jyotisha.test.mjs tests/locations.test.mjs tests/
 
 Vite builds `dist/client` and copies the static assets from `public/`. The frontend tests cover chart calculations, observatory destinations, interpretation rules, city lookup, and birth form interactions.
 
-## Stages delivered
+## Image and data credits
 
-React/TypeScript foundation; local NASA assets and cinematic scene; validated birth input; deterministic chart and selection; introductory readings and searchable knowledge retrieval; local chat plus optional LLM backend; browser-print report; automated engine/API checks and setup docs.
-
-Only connected AI needs user secret configuration. Normal chart exploration requires no key.
+See the [attribution notes](public/ATTRIBUTION.md) for the imagery, textures, astronomy data, and usage terms.
 
 ## Project team
 
-| Team Member | Contribution |
-| :--- | :--- |
+| Team member | Contribution |
+| --- | --- |
 | **Mohammed Hassaan** | Built the responsive UI with React, TypeScript, Motion, and custom CSS. |
 | **Mohammad Muneeb** | Helped connect the birth form to location and time-zone lookup and tested input edge cases. |
 | **Mohammad Umair Z** | Helped connect and test the birth form’s location and time-zone lookup, connected chart data to the 3D observatory views, and reviewed the guide and report layout. |
