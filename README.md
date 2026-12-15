@@ -4,7 +4,25 @@
 
 Jyotisha Atlas is a browser-based learning tool for Vedic astrology. Create a birth chart, explore a 3D observatory or the sky from a birthplace, and use the guide to connect calculated placements with traditional interpretations.
 
-[Open the live atlas](https://jyotisha-atlas.docilelamp1025.chatgpt.site) · [Run locally](#run-locally) · [Tech stack](#tech-stack) · [User guide](public/GUIDE.md) · [Project team](#project-team)
+<div align="center">
+
+[![Live Preview](https://img.shields.io/badge/Live_Preview-Open_Jyotisha_Atlas-7357C8?style=for-the-badge)](https://mrzayidkhan.github.io/Jyotisha-Atlas/)
+
+[![React](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react&logoColor=black)](https://react.dev/) [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![Vite](https://img.shields.io/badge/Vite-Build-646CFF?logo=vite&logoColor=white)](https://vite.dev/) [![Three.js](https://img.shields.io/badge/Three.js-3D-000000?logo=threedotjs)](https://threejs.org/)
+
+[Features](#-what-you-can-explore) · [Run locally](#-run-locally) · [Tech stack](#-tech-stack) · [User guide](public/GUIDE.md) · [Project team](#-project-team)
+
+</div>
+
+## 🚀 Live preview
+
+**[Launch Jyotisha Atlas in your browser](https://mrzayidkhan.github.io/Jyotisha-Atlas/)**
+
+No installation or API key is needed for the browser-based chart, observatory, guide or report. Open the link, choose **Create Chart** or explore the sample sky, and start exploring.
+
+The public GitHub Pages frontend includes built-in answers. Optional Gemini-powered features require a separate backend; see [AI setup](#-optional-backend-and-ai).
+
+## ✨ What you can explore
 
 | Explore | What you’ll see |
 | --- | --- |
@@ -13,13 +31,13 @@ Jyotisha Atlas is a browser-based learning tool for Vedic astrology. Create a bi
 | Beginner guide | A searchable glossary and explanations linked to chart factors |
 | Report | A printable view with placements, readings, methods, and sources |
 
-## Start here
+## 🧭 Start here
 
 1. Open **Create Chart** and enter the birth date, time, and place. You can also use the sample chart or enter coordinates manually.
 2. Open **My Chart** for the chart, placements, readings, and period timeline. The observatory and horizon are optional.
 3. Use **Beginner Guide** to look up terms. **Ask Atlas** offers the built-in guide and, on the hosted site, optional Gemini analysis.
 
-## Tech stack
+## 🛠️ Tech stack
 
 | Layer | Technology | Role |
 | --- | --- | --- |
@@ -28,17 +46,17 @@ Jyotisha Atlas is a browser-based learning tool for Vedic astrology. Create a bi
 | Optional AI | FastAPI, Gemini API, Sites Worker | Local or hosted chart explanations |
 | Delivery | GitHub Actions, GitHub Pages, OpenAI Sites | Static frontend and hosted atlas |
 
-## Hosting
+## 🌐 Hosting
 
 | Environment | What runs there |
 | --- | --- |
-| OpenAI Sites | The frontend and the server-side Worker for Gemini analysis. |
+| OpenAI Sites (alternative hosting) | The frontend and the server-side Worker for Gemini analysis. |
 | Local Vite | The frontend, calculations, and built-in guide. Start FastAPI separately for optional local AI. |
-| GitHub Pages | [Public frontend](https://mrzayidkhan.github.io/Jyotisha-Atlas/) with charts, 3D views, the beginner guide, and built-in answers. |
+| GitHub Pages (public preview) | [Public frontend](https://mrzayidkhan.github.io/Jyotisha-Atlas/) with charts, 3D views, the beginner guide, and built-in answers. |
 
 GitHub Actions builds the frontend with the repository base path and publishes `dist/client`. The FastAPI backend, Gemini key, and `.openai` configuration are excluded from the published source tree and Pages build.
 
-## Hosted chart and observatory
+## 🔭 Chart and 3D observatory
 
 The report compares Parashari house-lord readings with Jaimini's seven Chara Karakas, Navamsa and Rashi Drishti. The Parashari report shows six chart themes and eight structural yoga checks, with the placement evidence for every match. The Vimshottari selector shows Mahadasha and Antardasha periods from birth, uses the Moon's nakshatra balance and a 365.25-day year, and highlights the current periods. Reflection, giving and service suggestions are optional cultural practices, linked to report themes and the current period. The supported rules are a defined subset of both traditions. An unknown birth time withholds the interpretive report and timing.
 
@@ -70,7 +88,7 @@ Development dependency audit (2026-11-18): npm reports a picomatch ReDoS advisor
 
 </details>
 
-## Run locally
+## 💻 Run locally
 
 Install Node.js **24 or newer**, clone this repository, and run the following from its root. The browser-based chart and guide run without the optional local API.
 
@@ -81,7 +99,7 @@ npm run dev
 
 Open http://127.0.0.1:5173 . Choose **Explore a sample sky** for a labeled Greenwich sample, or enter a birth date/time and select a city from the dropdown. Coordinates and the birth-date time-zone offset are filled automatically. After arrival, the 3D observatory **stays open**. Select Chandra, another graha, Moon Rashi, Nakshatra or Lagna inside the scene to travel to that factor and read its explanation. Drag to orbit, scroll/pinch to zoom, pause rotation or return to the overview. **Chart & report** or Escape returns to the report. Inputs stay in memory; refresh clears them.
 
-## Optional backend and AI
+## 🤖 Optional backend and AI
 
 **AI features require a running backend and an AI provider API key.** This project’s backend supports the Gemini API. To use a different AI provider, adapt the backend to that provider’s API and configure its key server-side.
 
@@ -105,7 +123,7 @@ The local FastAPI backend can generate a personalized report and expand Pip’s 
 
 Sites hosting uses a Worker with `/api/health` and `/api/chat`. Set `GEMINI_API_KEY` in Sites runtime secrets to enable connected AI. Set `GEMINI_MODEL` only to override the default. In connected mode, the Worker recalculates the chart and sends derived chart evidence, the latest question, and recent messages to Gemini. Gemini writes a plain-English response. If the key is absent or Gemini fails, the Worker returns the built-in guide response.
 
-## Components and data flow
+## 🏗️ Components and data flow
 
 - `src/main.tsx`: form, chart, reading panels, library, chat and journey orchestration.
 - `src/Observatory.tsx`: persistent in-scene navigation, focus management, chapter explanations, loading, retry and exit.
@@ -118,7 +136,7 @@ Sites hosting uses a Worker with `/api/health` and `/api/chat`. Set `GEMINI_API_
 - `public/assets`: existing NASA thumbnails. `public/textures`: Solar System Scope surface maps (CC BY 4.0), including a 4K desktop Moon and 2K mobile Moon. The Milky Way panorama uses 4K desktop / 2K mobile maps. Source credits and transformation notes are in `public/ATTRIBUTION.md`.
 - `public/base.css`, `src/style.css`, `src/refinements.css`: responsive visual treatment. Motion handles UI transitions. No paid animation libraries or generated images.
 
-## Methods and limitations
+## 📐 Methods and limitations
 
 Astronomy Engine 2.1.19 (MIT) calculates geocentric tropical ecliptic longitudes. A J2000 Lahiri anchor uses IAU 2006 precession and nutation of date. This remains an approximation to a dedicated Lahiri ephemeris. Lagna uses apparent local sidereal time and true obliquity; Bhavas are whole-sign. Rahu uses a mean-node polynomial, Ketu its opposite. Nakshatras use 27 equal divisions and four padas each.
 
@@ -128,11 +146,11 @@ Model sizes, radial spacing, lighting and rotation are artistic; longitude angle
 
 The searchable library contains 66 entries: nine Grahas, twelve Rashis, twelve Bhavas, 27 Nakshatras and six introductory/history/tradition entries. Readings are editorial summaries, not verse quotations or a comprehensive traditional judgment. The report implements a defined subset of yoga and timing rules and two schools. It does not claim exhaustive chart judgment.
 
-## Report
+## 📄 Report and PDF export
 
 Choose **Save report / PDF** after creating a chart, then choose your browser's **Save as PDF** destination. Print styles include birth details/coordinates/UTC offset, the chart, placements, readings, methods and source URLs, plus the traditional/non-scientific interpretation note. Verify print preview before saving; pagination depends on browser/paper settings. No paid PDF service is needed.
 
-## Build and test
+## 🧪 Build and test
 
 ```powershell
 npm.cmd run build
@@ -143,11 +161,11 @@ node --import tsx --test tests/jyotisha.test.mjs tests/locations.test.mjs tests/
 
 Vite builds `dist/client` and copies the static assets from `public/`. The frontend tests cover chart calculations, observatory destinations, interpretation rules, city lookup, and birth form interactions.
 
-## Image and data credits
+## 🖼️ Image and data credits
 
 See the [attribution notes](public/ATTRIBUTION.md) for the imagery, textures, astronomy data, and usage terms.
 
-## Project team
+## 👥 Project team
 
 | Team member | Contribution |
 | --- | --- |
